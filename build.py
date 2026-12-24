@@ -195,7 +195,7 @@ def head(c, base, canonical_extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{base}assets/site.css">
+<link rel="stylesheet" href="{base}assets/site.css?v=4">
 {canonical_extra}</head>
 <body>"""
 
@@ -410,7 +410,7 @@ def trial_page(c, base):
   </div>
 </footer>
 <script>window.ENJAZ_WA="{c['wa']}";</script>
-<script src="{base}assets/site.js"></script>
+<script src="{base}assets/site.js?v=4"></script>
 </body>
 </html>"""
     return _m(page)

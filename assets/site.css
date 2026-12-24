@@ -125,7 +125,7 @@ h2{font-size:clamp(23px,2.8vw,33px);line-height:1.32;font-weight:600;letter-spac
 .band .wa-num{font-size:14px;color:var(--muted);margin-top:16px;font-variant-numeric:tabular-nums}
 
 /* footer */
-.ftr{border-top:1px solid var(--border);padding:56px 0 28px;margin-top:88px}
+.ftr{border-top:1px solid var(--border);padding:56px 0 28px;margin-top:0}
 .ftr-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
 .ftr h4{font-size:14px;font-weight:600;margin-bottom:10px}
 .ftr a{display:block;color:var(--muted);font-size:14.5px;padding:4px 0}
