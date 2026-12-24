@@ -270,12 +270,12 @@ def pricing(c):
         plans += f"""<article class="{cls}">{b}
       <div class="plan-name">{name}</div>
       <div class="plan-replies">{replies}</div>
-      <div class="price num">{price}<small>{c['cur']} / شهريًا</small></div>
+      <div class="price num">{price} <small>{c['cur']} / شهريًا</small></div>
       <a class="btn btn-primary btn-block" href="https://wa.me/{c['wa']}?text={html.escape('عايز أطلب باقة ' + name)}" target="_blank" rel="noopener">{c['plan_cta']}</a>
     </article>"""
     sites = ""
     for name, price, desc in c["sites"]:
-        pr = (f'<div class="price num">{price}<small>{c["cur"]}</small></div>' if price
+        pr = (f'<div class="price num">{price} <small>{c["cur"]}</small></div>' if price
               else '<div class="price num" style="font-size:21px">حسب احتياج مشروعك</div>')
         sites += f"""<article class="site">
       <div class="plan-name">{name}</div>
