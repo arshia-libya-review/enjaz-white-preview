@@ -4,6 +4,8 @@ import os, html
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 
+MARK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 6h9M5 12h13M5 18h7"/><circle cx="18.5" cy="18" r="1.6" fill="#C5A059" stroke="none"/></svg>'
+
 ICONS = {
  "bot": '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
  "cpu": '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
@@ -197,12 +199,15 @@ def head(c, base, canonical_extra=""):
 {canonical_extra}</head>
 <body>"""
 
+def _m(s):
+    return s.replace("{MARK}", MARK)
+
 def header(c, base):
     nav = "".join('<a href="#%s">%s</a>' % (i, t) for i, t in
                   [("services", "الخدمات"), ("how", "طريقة العمل"), ("pricing", "الأسعار"), ("faq", "الأسئلة")])
     return f"""<header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="{base}{c['code']}/"><span class="brand-mark">إ</span><span>إنجاز</span></a>
+    <a class="brand" href="{base}{c['code']}/"><span class="brand-mark" aria-hidden="true">{MARK}</span><span>إنجاز</span></a>
     <nav class="nav">{nav}</nav>
     <div class="hdr-actions">
       {switch(c, base, c['code'])}
@@ -282,7 +287,7 @@ def pricing(c):
       {pr}
       <p>{desc}</p>
     </article>"""
-    rows = "".join(f'<div class="rental-row"><strong class="num">{p} <span style="font-size:14px;font-weight:400">{c["cur"]}</span></strong><span>{name} {per}</span></div>'
+    rows = "".join(f'<div class="rental-row"><span>{name}</span><strong class="num">{p} <span style="font-size:14px;font-weight:400">{c["cur"]}</span></strong><span>{per}</span></div>'
                    for name, p, per in c["rental_rows"])
     return f"""<section class="section alt" id="pricing">
   <div class="wrap">
@@ -325,7 +330,7 @@ def band(c, base):
         <a class="btn btn-primary" href="https://wa.me/{c['wa']}" target="_blank" rel="noopener">{icon('chat')} {c['band_wa']}</a>
         <a class="btn btn-ghost" href="{base}trial/">جرّب البوت مجانًا</a>
       </div>
-      <div class="wa-num num">{c['wa_disp']}</div>
+      <div class="wa-num num"><span class="ltr">{c['wa_disp']}</span></div>
     </div>
   </div>
 </section>"""
@@ -346,7 +351,7 @@ def footer(c, base):
   <div class="wrap">
     <div class="ftr-grid">
       <div>
-        <a class="brand" href="{base}{c['code']}/"><span class="brand-mark">إ</span><span>إنجاز</span></a>
+        <a class="brand" href="{base}{c['code']}/"><span class="brand-mark" aria-hidden="true">{MARK}</span><span>إنجاز</span></a>
         <p class="tag">{c['ftr_tag']}</p>
         <p class="tag" style="margin-top:10px">{c['city']}</p>
       </div>
@@ -365,7 +370,7 @@ def region_page(c, base, redirect_script=""):
     body = header(c, base) + hero(c, base) + services(c) + steps(c) + pricing(c) + faq(c) + band(c, base) + footer(c, base)
     if redirect_script:
         body = body.replace("</body>", redirect_script + "\n</body>")
-    return head(c, base, canonical_extra="") + body
+    return _m(head(c, base, canonical_extra="") + body)
 
 def trial_page(c, base):
     fields = ""
@@ -384,7 +389,7 @@ def trial_page(c, base):
     <h1 style="font-size:clamp(28px,3.4vw,40px)">{c['trial_h']}</h1>
     <p class="lead" style="font-size:16px">{c['trial_p']}</p>
     <div class="trial-list">{side}</div>
-    <p style="margin-top:26px;font-size:14px;color:var(--muted)">{c['trial_wa']}: <a class="num" style="color:var(--navy)" href="https://wa.me/{c['wa']}" target="_blank" rel="noopener">{c['wa_disp']}</a></p>
+    <p style="margin-top:26px;font-size:14px;color:var(--muted)">{c['trial_wa']}: <a class="num ltr" style="color:var(--navy)" href="https://wa.me/{c['wa']}" target="_blank" rel="noopener">{c['wa_disp']}</a></p>
   </div>
   <form class="form-card" id="trial-form" novalidate>
     {fields}
@@ -408,7 +413,7 @@ def trial_page(c, base):
 <script src="{base}assets/site.js"></script>
 </body>
 </html>"""
-    return page
+    return _m(page)
 
 REDIRECT = """<script>
 (function(){
