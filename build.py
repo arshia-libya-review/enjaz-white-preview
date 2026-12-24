@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Enjaz System — white SaaS preview builder (static, RTL, /ly + /eg)."""
-import os, html
+import hashlib,os os, html
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 
@@ -20,6 +20,8 @@ def icon(name, cls=""):
     return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"%s>%s</svg>'
             % ((' class="%s"' % cls) if cls else "", ICONS[name]))
+
+VER = hashlib.md5((open("assets/site.css","rb").read()+open("assets/site.js","rb").read())).hexdigest()[:8]
 
 C = {}
 C["ly"] = dict(
@@ -195,7 +197,7 @@ def head(c, base, canonical_extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{base}assets/site.css?v=4">
+<link rel="stylesheet" href="{base}assets/site.css?v={VER}">
 {canonical_extra}</head>
 <body>"""
 
@@ -410,7 +412,7 @@ def trial_page(c, base):
   </div>
 </footer>
 <script>window.ENJAZ_WA="{c['wa']}";</script>
-<script src="{base}assets/site.js?v=4"></script>
+<script src="{base}assets/site.js?v={VER}"></script>
 </body>
 </html>"""
     return _m(page)
