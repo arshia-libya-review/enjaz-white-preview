@@ -103,7 +103,7 @@ h2{font-size:clamp(23px,2.8vw,33px);line-height:1.32;font-weight:600;letter-spac
 .rental h3{font-size:21px;font-weight:600;line-height:1.5}
 .rental p{margin-top:8px;font-size:14.5px;color:#CBD5E1;line-height:1.75}
 .rental-rows{display:flex;gap:36px;flex-wrap:wrap}
-.rental-row strong{display:block;font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:2px}
+.rental-row strong{display:block;font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:2px;white-space:nowrap}
 .rental-row span{font-size:13.5px;color:#CBD5E1;display:block}
 .rental-row{min-width:110px}
 .rental-note{margin-top:16px;color:var(--gold);font-size:14px}
